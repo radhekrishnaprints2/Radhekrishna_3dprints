@@ -13,21 +13,7 @@ export interface EmailPayload {
  */
 export const sendEmail = async (payload: EmailPayload): Promise<boolean> => {
   try {
-    const targetUrl = 'https://api.resend.com/emails';
-    
-    // Determine whether to use local Vite dev server proxy or public CORS proxy
-    const hostname = window.location.hostname;
-    const isLocalOrNgrok = hostname === 'localhost' || 
-                           hostname === '127.0.0.1' || 
-                           hostname.endsWith('.ngrok-free.dev') ||
-                           hostname.endsWith('.ngrok-free.app') ||
-                           hostname.endsWith('.ngrok.io');
-
-    const requestUrl = isLocalOrNgrok
-      ? '/api-send-email'
-      : `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`;
-
-    const response = await fetch(requestUrl, {
+    const response = await fetch('/api-send-email', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${RESEND_API_KEY}`,
