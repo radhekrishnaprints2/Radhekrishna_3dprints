@@ -1,0 +1,345 @@
+/* -------------------------------------------------------------
+   CORE DESIGN SYSTEM: RADHE KRISHNA 3D PRINTING
+   Aesthetic: Luxury tech, Glassmorphism, Neon highlights, Fluid Motion
+------------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Brand Palette */
+  --bg-dark-raw: 5, 5, 12;
+  --bg-dark: rgb(var(--bg-dark-raw));
+  --bg-deep-raw: 10, 10, 20;
+  --bg-deep: rgb(var(--bg-deep-raw));
+  --bg-card-raw: 18, 18, 38;
+  --bg-card: rgba(var(--bg-card-raw), 0.55);
+  
+  --accent-blue-raw: 0, 102, 255;
+  --accent-blue: rgb(var(--accent-blue-raw));
+  --accent-cyan-raw: 0, 240, 255;
+  --accent-cyan: rgb(var(--accent-cyan-raw));
+  --accent-purple-raw: 139, 92, 246;
+  --accent-purple: rgb(var(--accent-purple-raw));
+  
+  --glow-blue: rgba(var(--accent-blue-raw), 0.5);
+  --glow-cyan: rgba(var(--accent-cyan-raw), 0.4);
+  --glow-purple: rgba(var(--accent-purple-raw), 0.45);
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-light: rgba(255, 255, 255, 0.08);
+  --border-neon: rgba(0, 240, 255, 0.2);
+  
+  /* Fonts */
+  --font-headings: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Styles & Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 16px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: hidden;
+  position: relative;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(var(--accent-blue-raw), 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(var(--accent-purple-raw), 0.06) 0%, transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  border: 2px solid var(--bg-dark);
+  transition: var(--transition-smooth);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* Typography Styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* Custom Cursor */
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-cyan);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s;
+}
+
+.custom-cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(var(--accent-cyan-raw), 0.4);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              height 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.3s, 
+              background-color 0.3s;
+}
+
+/* Interactive Cursor Hover Effects */
+.cursor-hover .custom-cursor-ring {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(var(--accent-cyan-raw), 0.05);
+  border-color: var(--accent-cyan);
+}
+
+.cursor-hover .custom-cursor-dot {
+  width: 10px;
+  height: 10px;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  border-color: rgba(var(--accent-cyan-raw), 0.25);
+  box-shadow: 0 12px 40px 0 rgba(var(--accent-cyan-raw), 0.06);
+}
+
+/* Neon Glow Utilities */
+.text-glow {
+  text-shadow: 0 0 12px rgba(var(--accent-cyan-raw), 0.4);
+}
+
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border: none;
+  color: white;
+  padding: 0.75rem 1.75rem;
+  font-family: var(--font-headings);
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(var(--accent-blue-raw), 0.3);
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: skewX(-25deg);
+  transition: 0.75s;
+}
+
+.btn-glow:hover::before {
+  left: 150%;
+}
+
+.btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 0 25px rgba(var(--accent-cyan-raw), 0.4),
+    0 8px 24px rgba(var(--accent-blue-raw), 0.4);
+}
+
+.btn-glow-outline {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  padding: 0.75rem 1.75rem;
+  font-family: var(--font-headings);
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(5px);
+}
+
+.btn-glow-outline:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(var(--accent-cyan-raw), 0.2);
+  color: white;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Radial Gradients Background Elements */
+.glow-spot-blue {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(var(--glow-blue), transparent 60%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-spot-purple {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(var(--glow-purple), transparent 60%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Grid overlay background */
+.technical-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.015) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Typography Gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 60%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-neon {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section Margins */
+section {
+  position: relative;
+  padding: 6rem 2rem;
+  z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* Drag & Drop Area Styling */
+.dropzone {
+  border: 2px dashed rgba(var(--accent-cyan-raw), 0.3);
+  border-radius: 16px;
+  background: rgba(var(--bg-card-raw), 0.3);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.dropzone.active, .dropzone:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(var(--accent-cyan-raw), 0.04);
+  box-shadow: 0 0 20px rgba(var(--accent-cyan-raw), 0.1);
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+  section {
+    padding: 4rem 1.25rem;
+  }
+  
+  html {
+    font-size: 14px;
+  }
+}
